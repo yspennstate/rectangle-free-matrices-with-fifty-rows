@@ -423,12 +423,12 @@ show that no rectangle-free $50\times n$ matrix has $E=z+1$ ones, where $(n,E)$ 
 The base degree is $7$ on both sides in all three cases.
 
 \subsection*{Deficit bounds}
-Lemma~\ref{lem:deficit}, applied on each side with the largest admissible $a$ for which $J_N((k+1)t)>B(t)$, bounds the
+Lemma~\ref{lem:deficit}, applied on each side with the smallest $a\ge1$ for which $J_N((k+1)t)>B(t)$, bounds the
 row deficit and the column deficit by
 \[
  (5,11)\ \text{for } n=51,\qquad (2,13)\ \text{for } n=52,\qquad (1,14)\ \text{for } n=53.
 \]
-For example, for the rows at $n=51$ we have $M=21$; with $a=6$ and $t=27$, $J_{51}(216)=354>351=B(27)$, so the row
+For example, for the rows at $n=51$ we have $M=21$; $a=5$ fails, since $J_{51}(208)=322<325=B(26)$, and with $a=6$ and $t=27$, $J_{51}(216)=354>351=B(27)$, so the row
 deficit is at most $5$. By Lemma~\ref{lem:reach}, a vertex of degree $d$ on a side with $p$ vertices satisfies
 $6d\le p-1+b'$, where $b'$ is the deficit of the other side.
 
