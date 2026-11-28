@@ -1,0 +1,5 @@
+Matrix: 365 ones, 15 degrees eight and 35 degrees seven on each side.
+All 1225 row pairs: 1155 intersect once, 70 are disjoint. Column-pair audit agrees.
+High matching: 15. Low triples: 35. High pairs covered exactly once: 105.
+Missing joins: 70, on 35 vertices of degree four, no triangles.
+All 35 possible further diagonal insertions produce rectangles.

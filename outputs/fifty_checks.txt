@@ -1,0 +1,3 @@
+365 one-side profiles 661 surviving unordered pairs 1
+[(7, 35), (8, 15)] [(7, 35), (8, 15)]
+366 one-side profiles 452 surviving unordered pairs 0

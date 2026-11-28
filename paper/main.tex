@@ -1,0 +1,759 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,longtable}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title{Rectangle-free matrices with fifty rows}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{05D99, 05C35, 05B25, 51E15}
+\keywords{Zarankiewicz problem, rectangle-free matrix, $C_4$-free bipartite graph, projective plane, Hoffman--Singleton
+graph}
+
+\begin{abstract}
+We determine the largest number of ones in a $50\times n$ matrix of zeros and ones with no rectangle, that is, with no
+two rows sharing ones in two columns, for $n=50,\dots,53$ and $n=57$. At $n=57$ the answer is $400$, attained by the
+projective plane of order seven with seven points removed. This answers, for planes of order seven, a question of
+Damásdi, Héger and Szőnyi on planes with $q$ points removed. For the square the answer is $365$; every extremal matrix
+has fifteen rows and fifteen columns with eight ones, carries two Steiner triple systems on fifteen symbols, and one
+comes from the Hoffman--Singleton graph. At every order $q\ge3$ we show that a counterexample to the question would need
+at least two rows with more than $q+1$ ones and at least two with fewer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+This section states the problem and its history, the four results, and how their proofs go.
+
+\subsection*{The problem}
+A matrix of zeros and ones contains a \emph{rectangle} if two of its rows and two of its columns meet in four ones. The
+\emph{Zarankiewicz number} $z(m,n)$ is the largest number of ones in an $m\times n$ matrix of zeros and ones with no
+rectangle. Equivalently, it is the largest number of edges in a bipartite graph with parts of sizes $m$ and $n$ and no
+cycle of length four, or the largest number of incidences between $m$ points and $n$ lines in an incidence structure in
+which two points lie on at most one common line. Zarankiewicz asked for these numbers in 1951~\cite{Zar}. Kővári,
+Sós and Turán~\cite{KST} showed that $z(n,n)$ grows like $n^{3/2}$, and Reiman~\cite{Reiman} proved
+\[
+ z(n,n)\le \tfrac n2\bigl(1+\sqrt{4n-3}\bigr),
+\]
+with equality when $n=q^2+q+1$ and a projective plane of order $q$ exists, the extremal matrix being the incidence
+matrix of the plane. Guy~\cite{Guy} collected the early history and tables of small values. For rectangular matrices the basic
+estimate is Roman's bound~\cite{Roman}: for every integer $k\ge1$,
+\begin{equation}\label{eq:roman}
+ z(m,n)\le \frac{m(m-1)}{2k}+\frac{(k+1)n}{2},
+\end{equation}
+and the same with $m$ and $n$ exchanged. It follows from the pair count of Lemma~\ref{lem:pairs} below, because
+$\binom D2\ge kD-\binom{k+1}2$ for every integer $D$. Chen, Horsley and Mammoliti~\cite{CHM1,CHM2} found exact values
+and sharper bounds when one side is much longer than the other, and Davies, Gill and Horsley~\cite{DGH} improved
+Roman's bound in general. Small exact values were computed by Dybizbański, Dzido and Radziszowski~\cite{DDR} and by
+Collins, Riasanovsky, Wallace and Radziszowski~\cite{CRWR}, and Tan~\cite{Tan} extended the tables with
+satisfiability solvers.
+
+When the parameters are close to those of a projective plane, deleting points and lines of the plane gives good
+matrices, and Damásdi, Héger and Szőnyi~\cite{DHS} proved that several of these are optimal. For a plane of order $q$
+and $q$ deleted points they observed that $z(q^2+1,q^2+q+1)\ge(q^2+1)(q+1)$, and they asked the following.
+
+\begin{question}[{\cite[Question~3.13]{DHS}}]\label{q:dhs}
+Is it true that $z(q^2+1,q^2+q+1)\le(q^2+1)(q+1)$ if $q$ is large enough?
+\end{question}
+
+Roman's bound gives $z(q^2+1,q^2+q+1)\le(q^2+1)(q+1)+(q-1)/2$, as noted in \cite{DHS}. The answer is yes for $q=2,3,4$:
+Tan's table~\cite{Tan} gives $z(5,7)=15$, $z(10,13)=40$ and $z(17,21)=85$, and these equal $(q^2+1)(q+1)$. We are not
+aware of an answer for any $q\ge5$.
+
+\subsection*{Results}
+We work at $q=7$, where the matrices have fifty rows.
+
+\begin{theoremA}
+The Zarankiewicz number $z(50,57)$ equals $400$. Consequently $z(t,57)=8t$ for every $t$ with $50\le t\le 57$, and the answer to
+Question~\ref{q:dhs} is yes for $q=7$.
+\end{theoremA}
+
+In words: deleting seven points of the plane of order seven is the best one can do, and it stays the best when up to
+seven of the remaining rows are added back. For $53\le t\le57$ the equality $z(t,57)=8t$ already follows from Roman's
+bound \eqref{eq:roman}, as Damásdi, Héger and Szőnyi observe~\cite[Remark~3.14]{DHS}. At $t=50,51,52$ Roman's bound
+gives $403$, $410$ and $417$, and the bounds of Chen, Horsley and Mammoliti and of Davies, Gill and
+Horsley~\cite{CHM1,DGH} give $402$, $409$ and $417$, so these three cases are new. Given $z(50,57)=400$, the cases $t=51,52$ also follow from \cite[Theorem~3.15]{DHS}. Along the way we determine the whole row of fifty-row values between the square and the
+plane-like end.
+
+\begin{theoremB}
+For $50\le n\le57$ the values of $z(50,n)$ are as follows.
+\begin{center}
+\begin{tabular}{ccccccccc}
+\toprule
+ $n$ & $50$ & $51$ & $52$ & $53$ & $54$ & $55$ & $56$ & $57$\\ \midrule
+ $z(50,n)$ & $365$ & $370$ & $375$ & $381$ & $386$ & $392$ & $399$ & $400$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theoremB}
+
+The values at $n=54,55,56$ are due to Damásdi, Héger and Szőnyi~\cite[Corollary~3.19]{DHS}; the values at
+$n=50,51,52,53,57$ are new. Table~\ref{tab:prior} compares them with the best upper bounds we could find in the
+literature.
+
+\begin{table}[ht]
+\centering
+\caption{The new values of Theorems~A and~B against earlier upper bounds. The bounds of Roman~\cite{Roman},
+Chen--Horsley--Mammoliti \cite[Theorem~1.1]{CHM1} and Davies--Gill--Horsley \cite[Theorem~1.3]{DGH} are evaluated
+by us at these sizes; at $n=50,51,52,53$ all three give the same value. The bound at $(50,53)$ is $z(50,54)=386$
+from \cite[Corollary~3.19]{DHS}, since $z(50,n)$ does not decrease in $n$.}\label{tab:prior}
+\begin{tabular}{cccl}
+\toprule
+$(m,n)$ & earlier upper bound & $z(m,n)$ & example attaining $z(m,n)$\\ \midrule
+$(50,50)$ & $372$ \cite[Proposition~3.23]{DHS} & $365$ & Hoffman--Singleton graph (Section~\ref{sec:hs})\\
+$(50,51)$ & $379$ \cite{Roman} & $370$ & plane of order $7$, six lines removed\\
+$(50,52)$ & $383$ \cite{Roman} & $375$ & plane of order $7$, five lines removed\\
+$(50,53)$ & $386$ \cite{DHS} & $381$ & plane of order $7$, four lines removed\\
+$(50,57)$ & $402$ \cite{CHM1,DGH} & $400$ & plane of order $7$, seven points removed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The square case has a rigid structure. Call a row or a column \emph{high} if it has eight ones and \emph{low} if it has
+seven.
+
+\begin{theoremC}
+The Zarankiewicz number $z(50,50)$ equals $365$. In every rectangle-free $50\times 50$ matrix with $365$ ones, fifteen rows and fifteen columns are high
+and all other rows and columns are low. Each high row has a one in exactly one high column and each high column in
+exactly one high row, so the high rows and columns are matched. Identify each high row with its matched high column and
+call these fifteen objects symbols. The three high rows in each low column form a triple of symbols, and these
+thirty-five triples are a Steiner triple system on the fifteen symbols; the three high columns in each low row form a
+second Steiner triple system.
+\end{theoremC}
+
+The last result holds at every order and says what a counterexample to Question~\ref{q:dhs} would have to look like.
+
+\begin{theoremD}
+Let $q\ge3$ and let $A$ be a rectangle-free $(q^2+1)\times(q^2+q+1)$ matrix with $(q^2+1)(q+1)+1$ ones. Then at least
+two rows of $A$ have more than $q+1$ ones and at least two rows have fewer than $q+1$ ones.
+\end{theoremD}
+
+\subsection*{How the proofs go}
+The lower bounds are explicit matrices (Section~\ref{sec:constructions}). Every upper bound starts from two counts. The
+first counts pairs of rows: two rows share at most one column, so the pairs of rows that lie together in some column
+are all different. The second, which we call the \emph{reach} of a row, counts the other rows that a row meets: if a
+row has ones in columns $c_1,\dots,c_d$, then the other rows meeting it in $c_1,\dots,c_d$ are all different, so
+$\sum_i(D(c_i)-1)$ is at most the number of other rows, where $D(c)$ is the number of ones in column $c$. These counts
+bound how far the row and column sums can stray from their averages, and a finite list of possible pairs of row-sum
+and column-sum sequences remains. A computer enumeration, using only integer arithmetic, then applies the two counts to
+sets of rows and columns of largest sums and removes every pair (Sections~\ref{sec:tools}--\ref{sec:rect}). At the
+size $50\times57$ the enumeration leaves four patterns of row sums, and a short geometric argument about columns with
+eight ones removes all four (Section~\ref{sec:57}). The argument for Theorem~D (Section~\ref{sec:everyq}) is the same
+geometric argument carried out at a general order, where it no longer closes every case.
+
+\subsection*{Layout}
+Table~\ref{tab:map} lists what each section proves and what it uses. A table of symbols, with the place where each is
+defined, is in Appendix~\ref{app:symbols}, before the references. The programs that carry out the enumerations and
+check the examples are in the repository named in the data availability statement.
+
+\begin{table}[ht]
+\centering
+\caption{What each section proves and what it uses.}\label{tab:map}
+\begin{tabular}{lp{0.36\textwidth}p{0.40\textwidth}}
+\toprule
+Section & Proves & Uses\\ \midrule
+\ref{sec:tools} & pair count, reach, deficit lemma, weighted cut & ---\\
+\ref{sec:constructions} & all lower bounds & the plane of order $7$, the Hoffman--Singleton graph\\
+\ref{sec:square} & Theorem~C, and Theorem~B for $n=50$ & Sections~\ref{sec:tools} and~\ref{sec:hs}; \texttt{check\_fifty.py}\\
+\ref{sec:rect} & Theorem~B for $n=51,52,53$ & Sections~\ref{sec:tools} and~\ref{sec:plane}; \texttt{check\_strip.py}\\
+\ref{sec:57} & Theorem~A, and Theorem~B for $n=57$ & Sections~\ref{sec:tools} and~\ref{sec:plane};
+ \texttt{check\_strip.py}\\
+\ref{sec:everyq} & Theorem~D & Lemmas~\ref{lem:pairs} and~\ref{lem:reach}\\
+\ref{sec:open} & what is still open & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Notation and counting lemmas}\label{sec:tools}
+
+Throughout, $A$ is an $m\times n$ matrix of zeros and ones with no rectangle, and $E$ is its number of ones. We call
+the number of ones in a row or a column its \emph{degree}; this is the degree of the corresponding vertex of the
+bipartite graph whose edges are the ones of $A$. Row degrees are written $d$ and column degrees $D$. Two rows have at
+most one common column with a one in both, and dually two columns have at most one common row. We say that a row
+\emph{meets} another row if they share such a column, and that two columns meet if they share a row.
+
+\subsection{The pair function}
+The pair count is written with one function, the number of pairs among $x$ objects, and with the least value of its
+sum over several columns. For an integer $x$ put
+\[
+ B(x)=\frac{x(x-1)}{2}.
+\]
+For $x\ge0$ this is the binomial coefficient $\binom x2$; we use the same formula for negative $x$, where
+$B(-y)=y(y+1)/2\ge0$. For integers $N\ge1$ and $s\ge0$ write $s=Nu+r$ with $0\le r<N$ and set
+\[
+ J_N(s)=N\,B(u)+ru .
+\]
+
+\begin{lemma}\label{lem:J}
+If $x_1,\dots,x_N$ are nonnegative integers with sum $s$, then $\sum_j B(x_j)\ge J_N(s)$, with equality exactly when
+every $x_j$ is $u$ or $u+1$.
+\end{lemma}
+
+\begin{proof}
+If $x_i\ge x_j+2$, replacing $x_i,x_j$ by $x_i-1,x_j+1$ lowers $\sum B$ by $x_i-x_j-1\ge1$. So the minimum is attained
+only when all entries differ by at most one, that is, $r$ of them equal $u+1$ and the others $u$; the value is then
+$(N-r)B(u)+rB(u+1)=NB(u)+ru$.
+\end{proof}
+
+\begin{lemma}[pair count]\label{lem:pairs}
+Let $T$ be a set of $t$ rows of $A$ containing $s$ ones in total, and let $u_c$ be the number of rows of $T$ with a one
+in column $c$. Then $\sum_c B(u_c)\le B(t)$, and hence $J_n(s)\le B(t)$. The same holds with rows and columns
+exchanged.
+\end{lemma}
+
+\begin{proof}
+Column $c$ contains $B(u_c)$ pairs of rows of $T$, and no pair of rows lies in two columns. Lemma~\ref{lem:J} gives the
+second inequality.
+\end{proof}
+
+\begin{lemma}[reach]\label{lem:reach}
+A row with ones in the columns of a set $C$ meets $\sum_{c\in C}(D(c)-1)$ other rows, all different. In particular
+$\sum_{c\in C}(D(c)-1)\le m-1$. The same holds with rows and columns exchanged.
+\end{lemma}
+
+\begin{proof}
+Column $c$ contains $D(c)-1$ rows other than the given one, and a row other than the given one lies in at most one of
+the columns of $C$.
+\end{proof}
+
+\subsection{Base degree, surplus and deficit}
+The proofs measure how far each degree is from a fixed value, so that the counting lemmas can be applied to the few
+rows and columns that differ from it.
+
+\begin{definition}\label{def:base}
+Fix a side of the matrix (the rows or the columns) and an integer $k$, the \emph{base degree} of that side; in each
+application $k$ is the integer part of the average degree on that side. A row or column of degree $k+j$ with $j>0$ has
+\emph{surplus} $j$ and is \emph{high}; one of degree $k-j$ with $j>0$ has \emph{deficit} $j$ and is \emph{low}. The
+\emph{deficit of the side} is $b=\sum(k-d)_+$, the sum of the deficits of its rows or columns, where $x_+=\max\{x,0\}$.
+\end{definition}
+
+Theorem~C and the last part of Section~\ref{sec:square} use the two words in a second sense, the one of the
+introduction. There every degree is $7$ or $8$, and \emph{high} means eight ones and \emph{low} means seven.
+
+\begin{lemma}[deficit lemma]\label{lem:deficit}
+Let one side have $p$ vertices and $E=kp+M$ edges with $M\ge0$, and let its deficit be $b$. Let $a\ge1$ be an integer
+with $b\ge a$ and $p-(M+a)\ge a$, and put $t=M+a$. Then the $t$ vertices of largest degree on this side have degree sum
+at least $(k+1)t$. Consequently, if the other side has $N$ vertices and $J_N((k+1)t)>B(t)$, then $b\le a-1$.
+\end{lemma}
+
+\begin{proof}
+List the degrees in nonincreasing order $d_1\ge\dots\ge d_p$ and let $S=d_1+\dots+d_t$. If $d_t\ge k+1$, then
+$S\ge(k+1)t$. If $d_t=k$, every vertex of degree above $k$ is among the first $t$, and the total amount by which degrees
+exceed $k$ is $\sum(d_i-k)_+=M+b$; hence $S=kt+M+b\ge kt+M+a=(k+1)t$. If $d_t<k$, each of the $p-t$ remaining degrees is
+at most $k-1$, so $S\ge E-(k-1)(p-t)=kt+M+(p-t)\ge kt+M+a=(k+1)t$, using $p-t\ge a$. For the last sentence, a set of $t$
+vertices with degree sum at least $(k+1)t$ would violate Lemma~\ref{lem:pairs}, since $J_N$ is nondecreasing.
+\end{proof}
+
+\subsection{Weighted cuts}
+The next lemma combines Lemmas~\ref{lem:pairs} and~\ref{lem:reach} on a set of rows.
+
+\begin{lemma}[weighted cut]\label{lem:cut}
+Let $T$ be a set of $t$ rows with $s$ ones in total, and let $\lambda\ge0$. Form the multiset
+\[
+ W_\lambda=\{\,i+\lambda(D(c)-1)\;:\;c \text{ a column},\ 0\le i<D(c)\,\},
+\]
+and let $\sigma_\lambda(s)$ be the sum of its $s$ smallest elements. Then
+\[
+ \sigma_\lambda(s)\le B(t)+\lambda\,t\,(m-1).
+\]
+\end{lemma}
+
+\begin{proof}
+With $u_c$ as in Lemma~\ref{lem:pairs},
+\[
+ \sum_c\Bigl(B(u_c)+\lambda u_c\bigl(D(c)-1\bigr)\Bigr)\le B(t)+\lambda t(m-1),
+\]
+because $\sum_cB(u_c)\le B(t)$ and, summing Lemma~\ref{lem:reach} over the rows of $T$,
+$\sum_cu_c(D(c)-1)\le t(m-1)$. The left side equals $\sum_c\sum_{i<u_c}\bigl(i+\lambda(D(c)-1)\bigr)$, a sum of
+$\sum_cu_c=s$ elements of $W_\lambda$, one for each of the first $u_c$ values of $i$ in each column. It is therefore at
+least $\sigma_\lambda(s)$.
+\end{proof}
+
+The lemma uses only the column degrees and the size and degree sum of $T$. In the computations $T$ is always a set of
+rows of largest degree, so it is determined by the sorted row degrees; we apply it with $\lambda=0,1,2$, and with rows
+and columns exchanged.
+
+\section{The examples}\label{sec:constructions}
+
+This section gives the matrices that attain every value in Theorems~A, B and~C: the plane of order seven with points
+and lines removed, and a matrix built from the Hoffman--Singleton graph.
+
+\subsection{From the plane of order seven}\label{sec:plane}
+Let $\Pi$ be the projective plane over $\F_7$. It has $57$ points and $57$ lines, each line has $8$ points and each point
+lies on $8$ lines, so its incidence matrix has $456$ ones and no rectangle, since two points lie on one line. Remove a set
+$P_0$ of $7$ points and a set $L_0$ of $h$ lines, and let $I$ be the number of incidences between $P_0$ and $L_0$. The
+remaining $50\times(57-h)$ incidence matrix has
+\[
+ 456-8(7+h)+I
+\]
+ones. We choose:
+\begin{itemize}
+\item $h=0$: any seven points, $I=0$, giving $400$;
+\item $h=1$: one line and seven of its points, $I=7$, giving $399$;
+\item $h=2$: two lines, their common point and six further points of them, $I=8$, giving $392$;
+\item $h=3$: three lines not through one point, their three pairwise intersections and four further points on them,
+ $I=10$, giving $386$;
+\item $h=4$: four lines, no three through one point, their six pairwise intersections and one further point on them,
+ $I=13$, giving $381$;
+\item $h=5,6$: take four points of $\Pi$, no three on a line, the six lines joining them in pairs, and the three points
+ where opposite lines meet. Each of the six lines contains exactly three of these seven points (two of the four given
+ points and one of the three intersection points). Remove the seven points and five or six of the lines: $I=15$, giving
+ $375$, or $I=18$, giving $370$.
+\end{itemize}
+Figure~\ref{fig:quad} shows the configuration used for $h=5,6$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+ \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3,2); \coordinate (D) at (1,3);
+ \coordinate (E1) at (7,0); \coordinate (E2) at (2.4,1.6); \coordinate (E3) at (1.6,4.8);
+ \draw (A)--(E1); \draw (D)--(E1); \draw (A)--(C); \draw (B)--(D); \draw (A)--(E3); \draw (B)--(E3);
+ \foreach \p in {A,B,C,D} \fill (\p) circle (2.5pt);
+ \foreach \p in {E1,E2,E3} \filldraw[fill=white] (\p) circle (2.5pt);
+\end{tikzpicture}
+\caption{The seven points removed for $h=5,6$: four points, no three on a line (filled), the six lines joining them
+in pairs, and the three points where opposite lines meet (open). Each line carries three of the seven points. In the
+plane over $\F_7$ the three open points are not on a common line.}\label{fig:quad}
+\end{figure}
+
+So $z(50,57-h)$ is at least $400,399,392,386,381,375,370$ for $h=0,\dots,6$. If instead the seven points are removed
+and all lines are kept, any $t$ points with all $57$ lines give $z(t,57)\ge8t$.
+
+\subsection{From the Hoffman--Singleton graph}\label{sec:hs}
+The Hoffman--Singleton graph~\cite{HS} has $50$ vertices, each of degree $7$; adjacent vertices have no common neighbor
+and nonadjacent vertices have exactly one. We use Hafner's coordinates~\cite{Hafner}. The vertices are
+$P(x,y)$ and $Q(m,c)$ with $x,y,m,c\in\F_5$. The vertex $P(x,y)$ is joined to $P(x,y\pm1)$, the vertex $Q(m,c)$ to
+$Q(m,c\pm2)$, and $P(x,y)$ is joined to $Q(m,c)$ when $y=mx+c$.
+
+Let $H$ be the set of fifteen vertices $P(x,x^2)$, $x\in\F_5$, and $Q(m,c)$ with $m^2+4c\in\{2,3\}$. No two vertices of
+$H$ are adjacent. There is one vertex $P(x,x^2)$ for each $x$; for fixed $m$ the two admissible values of $c$ satisfy
+$4(c-c')=\pm1$, so $c-c'=\pm4=\mp1$, never $\pm2$; and $P(x,x^2)$ is joined to $Q(m,c)$ only if $x^2-mx-c=0$, which has
+no solution because the discriminant $m^2+4c$ is $2$ or $3$, and these are not squares in $\F_5$.
+
+Let $A_0$ be the adjacency matrix of the graph, with rows and columns indexed by the fifty vertices, and let $A$ be
+obtained from $A_0$ by putting a one on the diagonal at the fifteen vertices of $H$. Then $A$ has $50\cdot7+15=365$
+ones, and it has no rectangle. Two rows $v,w$ of $A_0$ share one column if $v,w$ are not adjacent and none if they are.
+The added diagonal entries can create a new common column only in column $v$ (when $v\in H$ and $w$ is adjacent to $v$)
+or column $w$ (when $w\in H$ and $v$ is adjacent to $w$). For a nonadjacent pair neither happens. For an adjacent pair
+at most one happens, since $v$ and $w$ are not both in $H$. So every pair of rows shares at most one column, and
+$z(50,50)\ge365$. In this matrix $1155$ pairs of rows share one column and $70$ share none; the program
+\texttt{check\_witness.py} checks all of these statements, and the properties of the graph, directly over $\F_5$.
+
+\section{The square: proof of Theorem C}\label{sec:square}
+
+The lower bound is Section~\ref{sec:hs}. Since deleting ones keeps a matrix rectangle-free, it is enough to show that
+no rectangle-free $50\times50$ matrix has exactly $366$ ones, and to find the possible degrees at $365$. Let
+$E\in\{365,366\}$ and $E=350+M$, so $M=15$ or $16$, and use base degree $k=7$ on both sides.
+
+\subsection*{How far degrees can stray}
+Apply Lemma~\ref{lem:deficit} with $p=N=50$ and $t=26$, that is $a=11$ for $E=365$ and $a=10$ for $E=366$. The
+condition $p-t=24\ge a$ holds, and $J_{50}(8\cdot26)=J_{50}(208)=332>325=B(26)$. Hence the deficit of each side is at
+most $10$ when $E=365$ and at most $9$ when $E=366$.
+
+By Lemma~\ref{lem:reach}, a row of degree $d$ meets at least $6d-b_{\mathrm{col}}$ other rows, where $b_{\mathrm{col}}$ is
+the column deficit: each of its columns has degree at least $7$ minus that column's deficit. So $6d-b_{\mathrm{col}}\le
+49$, and $d\le9$. A row of degree $9$ needs at least $54-49=5$ units of column deficit among its columns. A column with
+deficit $j\ge1$ has $7-j\le6$ ones, so each unit of deficit lies in at most six rows, and
+\begin{equation}\label{eq:nines}
+ 5\cdot\#\{\text{rows of degree }9\}\le 6\,b_{\mathrm{col}}.
+\end{equation}
+The same holds for columns.
+
+\subsection*{The remaining degree sequences}
+A degree sequence on one side is now determined by a partition of its deficit $b$ into parts at most $7$ (the deficits
+of the low vertices), a number $n_9$ of vertices of degree $9$, the number $M+b-2n_9$ of vertices of degree $8$, and sevens
+for the rest. We list all such sequences with $b$ at most $10$ (or $9$), sorted in nonincreasing order, and keep those
+for which every prefix of $t$ vertices with degree sum $s$ satisfies $J_{50}(s)\le B(t)$ (Lemma~\ref{lem:pairs}). This
+leaves $661$ sequences for $E=365$ and $452$ for $E=366$.
+
+For each pair (row sequence, column sequence) we test, in both directions: inequality \eqref{eq:nines}, and
+Lemma~\ref{lem:cut} with $\lambda=0,1,2$ for the set $T$ of the $t$ vertices of largest degree, for each $t$ at which
+the degree changes and for $t=50$. A pair passes if no test fails. For $E=366$ no pair passes, so $z(50,50)\le365$. For
+$E=365$ exactly one unordered pair passes, and both of its sequences consist of fifteen eights and thirty-five sevens.
+This proves the statement about degrees. The enumeration is \texttt{check\_fifty.py}.
+
+\subsection*{Two Steiner triple systems}
+Now $E=365$, with fifteen high (degree $8$) and thirty-five low (degree $7$) vertices on each side. Let $x$ be the
+number of high columns in a high row. By Lemma~\ref{lem:reach} the row meets $7x+6(8-x)=48+x$ other rows, so $x\le1$.
+Suppose fewer than fifteen ones lie in high rows and high columns. The high rows contain $15\cdot8=120$ ones, so at least
+$106$ of them lie in the thirty-five low columns. By Lemma~\ref{lem:pairs} applied to the fifteen high rows, restricted
+to the low columns, $J_{35}(106)\le B(15)=105$. But $J_{35}(106)=35\cdot3+3=108$. Hence exactly fifteen ones lie in high
+rows and high columns, each high row has exactly one, and by the same argument for columns each high column has exactly
+one: the high rows and high columns are matched. The remaining $105$ ones of the high rows lie in the low columns, and
+$J_{35}(105)=105=B(15)$, so by the equality case of Lemma~\ref{lem:J} every low column contains exactly three high rows
+and every pair of high rows lies together in exactly one low column. Under the matching this is a Steiner triple system
+on the fifteen symbols; the columns give the second system in the same way. This completes the proof of Theorem~C.
+\qed
+
+\begin{remark}\label{rem:square}
+More can be read off. Each low column has three high rows and four low rows, and each low row has three high and four
+low columns. A high row meets $48+1=49$ other rows, that is, every other row exactly once. A low row meets
+$3\cdot7+4\cdot6=45$ other rows, so it misses exactly four rows, all low. Since every high row meets a given low row $y$
+exactly once, the four triples carried by the low columns of $y$ partition the twelve symbols outside the triple
+carried by the high columns of $y$. In the matrix of Section~\ref{sec:hs} the four rows missed by a low vertex are its
+neighbors in the Hoffman--Singleton graph among the low vertices, and the $70$ missed pairs form a triangle-free graph.
+\end{remark}
+
+\section{Fifty rows and 51 to 53 columns}\label{sec:rect}
+
+The lower bounds $370$, $375$, $381$ at $n=51,52,53$ are Section~\ref{sec:plane} with $h=6,5,4$. For the upper bounds we
+show that no rectangle-free $50\times n$ matrix has $E=z+1$ ones, where $(n,E)$ is $(51,371)$, $(52,376)$ or $(53,382)$.
+The base degree is $7$ on both sides in all three cases.
+
+\subsection*{Deficit bounds}
+Lemma~\ref{lem:deficit}, applied on each side with the largest admissible $a$ for which $J_N((k+1)t)>B(t)$, bounds the
+row deficit and the column deficit by
+\[
+ (5,11)\ \text{for } n=51,\qquad (2,13)\ \text{for } n=52,\qquad (1,14)\ \text{for } n=53.
+\]
+For example, for the rows at $n=51$ we have $M=21$; with $a=6$ and $t=27$, $J_{51}(216)=354>351=B(27)$, so the row
+deficit is at most $5$. By Lemma~\ref{lem:reach}, a vertex of degree $d$ on a side with $p$ vertices satisfies
+$6d\le p-1+b'$, where $b'$ is the deficit of the other side.
+
+\subsection*{Excluding every pair of degree sequences}
+On each side we list the nonincreasing degree sequences given by a partition of the deficit (at most the bound above)
+into parts at most $7$ and a partition of the excess $M+b$ into parts at most the degree bound minus $7$, filled with
+sevens, and keep those whose every prefix satisfies Lemma~\ref{lem:pairs}. The numbers of row and column sequences
+are $(545,943)$ for $n=51$, $(90,181)$ for $n=52$ and $(2,246)$ for $n=53$. Each pair is then tested with
+Lemma~\ref{lem:cut}, $\lambda=0,1,2$, at the prefixes where the degree changes and at the full side, in both
+directions, using $m-1=49$ for row sets and $n-1$ for column sets. No pair passes in any of the three cases. With Theorem~C for
+$n=50$ and the values at $n=54,55,56$ from~\cite[Corollary~3.19]{DHS}, this proves Theorem~B except for $n=57$, which is
+Theorem~A. The enumeration is
+\texttt{check\_strip.py}. \qed
+
+\section{Fifty rows and 57 columns: proof of Theorem A}\label{sec:57}
+
+The lower bound $z(50,57)\ge400$ is Section~\ref{sec:plane}. Suppose that $A$ is a rectangle-free $50\times57$ matrix
+with $401$ ones. Rows have base degree $8$ (since $401=50\cdot8+1$) and columns base degree $7$ (since
+$401=57\cdot7+2$).
+
+\subsection{Degree bounds}
+Write $b=\sum_c(7-D(c))_+$ for the column deficit. Since $B(D)=B(D-7)+7(D-7)+21$ and $\sum_cD(c)=401$,
+Lemma~\ref{lem:pairs} for all fifty rows gives
+\[
+ \sum_cB(D(c)-7)\le B(50)-7\cdot2-21\cdot57=14 .
+\]
+For $D<7$ we have $B(D-7)\ge7-D$, so $b\le14$; for $D>7$ we get $D\le12$. A row of degree $d$ meets at least $6d-b$
+other rows (Lemma~\ref{lem:reach}), so $6d-14\le49$ and $d\le10$. A high row of degree $8+j$ needs at least
+$6(8+j)-49=6j-1$ units of column deficit among its columns, and, as in Section~\ref{sec:square}, each unit lies in at
+most six rows. Let $\pi$ be the total row surplus. Summing over the high rows, $5\pi\le\sum(6j-1)\le6b\le84$, so
+$\pi\le16$. The total row deficit is $\pi-1$, because the row degrees sum to $50\cdot8+1$.
+
+\subsection{Four row patterns survive the counting}
+The row sequences are given by a partition of $\pi\le16$ into parts $1$ and $2$ (the surpluses) and a partition of
+$\pi-1$ into parts at most $8$ (the deficits), with eights for the rest; seven of them pass the prefix test of
+Lemma~\ref{lem:pairs}. The column sequences are given by deficit at most $14$ and degrees at most $12$, with
+$\sum B(D-7)\le14$; there are $378$. Testing each pair with Lemma~\ref{lem:cut} in both directions leaves $167$ pairs.
+Writing a row sequence by its nonzero deviations from $8$, the surviving pairs have one of only four row patterns, with
+the number of column sequences in parentheses:
+\[
+ (+1)\ (66),\qquad (+2,-1)\ (34),\qquad (+1,+1,-1)\ (52),\qquad (+1,+1,+1,-1,-1)\ (15).
+\]
+These tests are only necessary conditions. The argument below removes all four patterns. The enumeration is the
+function \texttt{endpoint} in \texttt{check\_strip.py}.
+
+\subsection{Full columns and missed columns}
+From now on the row deficit is at most $2$, which holds in all four patterns. A column with $9$ ones would meet, through
+its nine rows, at least $9\cdot7-2=61$ other columns, since its rows have at least $7$ further ones each apart from a
+total deficit of $2$, and these columns are all different by Lemma~\ref{lem:reach}; but there are only $56$ other
+columns. So every column has at most $8$ ones. Call a column with $8$ ones \emph{full}. Since the column degrees sum to
+$57\cdot7+2$ and none exceeds $8$, there are exactly $b+2$ full columns.
+
+For a full column $L$, the other columns meeting $L$ are all different and number
+$\sum_{r\in L}(d_r-1)=56+\sum_{r\in L}(d_r-8)$, so the number of columns that do not meet $L$, which we call the columns
+\emph{missed} by $L$, is
+\begin{equation}\label{eq:miss}
+ \operatorname{miss}(L)=\operatorname{def}(L)-\operatorname{sur}(L),
+\end{equation}
+where $\operatorname{def}(L)$ and $\operatorname{sur}(L)$ are the total row deficit and row surplus of the rows of $L$.
+If a high row $x$ of degree $8+j$ is not in $L$, then at most eight columns through $x$ meet $L$, one for each row of
+$L$ (two columns through $x$ meeting $L$ in the same row would form a rectangle). Hence
+\begin{equation}\label{eq:forced}
+ \text{a high row of surplus } j \text{ outside a full column } L \text{ forces } \operatorname{miss}(L)\ge j .
+\end{equation}
+
+\subsection{A single row of high degree}
+These are the patterns $(+1)$ and $(+2,-1)$; both fall to \eqref{eq:miss} and \eqref{eq:forced} alone. Here there is
+one high row $x$, of surplus $j\in\{1,2\}$, and the total row deficit is $j-1$. A full column containing
+$x$ has $\operatorname{miss}\le(j-1)-j<0$ by \eqref{eq:miss}; a full column not containing $x$ has
+$\operatorname{miss}\le j-1$, contradicting \eqref{eq:forced}. So there is no full column, but there are $b+2\ge2$.
+
+\subsection{Two high rows and one low row}
+There are two high rows of degree $9$ and one low row $y$ of degree $7$. A full column containing both high rows has
+$\operatorname{miss}\le1-2<0$. A full column containing one has $\operatorname{miss}\le0$, while the other high row,
+outside it, forces $\operatorname{miss}\ge1$. A full column containing neither must miss at least one column, so it
+contains $y$. Hence every full column contains $y$ and no high row, and $b+2\le d_y=7$. Each high row needs at least
+$5$ units of column deficit, so $b=5$ and each high row lies on every column of positive deficit, counted with its
+deficit. Two rows share at most one column, so all the deficit lies in a single column, which then has $2$ ones and
+contributes $B(-5)=15>14$ to $\sum B(D-7)$, a contradiction.
+
+\subsection{Three high rows and two low rows}
+There are three high rows of degree $9$ and two low rows of degree $7$. A full column with no low row has
+$\operatorname{miss}=-\operatorname{sur}(L)\le0$, so it contains no high row and misses no column, which contradicts
+\eqref{eq:forced}, since there are high rows outside it. So every full column contains a low row. At most one full
+column contains both low rows; call a full column \emph{ordinary} if it contains exactly one. There is at least one
+ordinary full column, since there are $b+2\ge2$ full columns.
+
+Let $L$ be an ordinary full column. Then $\operatorname{miss}(L)=1-\operatorname{sur}(L)$. If $L$ contained a high row,
+then $\operatorname{miss}(L)\le0$, while a high row outside $L$ (there is one unless all three are in $L$, which gives
+$\operatorname{miss}(L)<0$) forces $\operatorname{miss}(L)\ge1$. So $L$ contains no high row and misses exactly one
+column $L'$. Each high row has degree $9$ and lies outside $L$, so one of its columns misses $L$; that column is $L'$.
+Thus $L'$ contains all three high rows. Since two rows share at most one column, $L'$ is the unique column $L_0$ through
+the three high rows. So every ordinary full column is disjoint from $L_0$.
+
+Let $y$ be a low row on an ordinary full column $L$. Each high row $x$ has nine columns: $L_0$, which misses $L$, and
+eight more, which meet $L$ in its eight different rows. So $x$ and $y$ share a column, the \emph{join} of $x$ and $y$.
+The three joins of $y$ with the three high rows are different: a column containing $y$ and two high rows would be $L_0$,
+which does not contain $y$. Joins contain a high row, so they are not ordinary full columns. As $y$ has degree $7$, it
+lies on at most $7-3=4$ ordinary full columns. With two low rows and at most one further full column through both,
+$b+2\le4+4+1$, so $b\le7$.
+
+Now count deficit at the high rows. By Lemma~\ref{lem:reach}, a high row $x$ on $f_x$ full columns satisfies
+$54+f_x-\operatorname{def}_x\le49$, where $\operatorname{def}_x$ is the column deficit on its columns. So the three high
+rows need at least $15+\sum_xf_x$ units in total. A column other than $L_0$ contains at most one high row, so each of
+its units serves at most one high row. The column $L_0$ has at least three ones, so its deficit is at most $4$, and each
+of its units serves all three high rows. The units delivered are therefore at most
+$(b-\operatorname{def}(L_0))+3\operatorname{def}(L_0)\le7+2\cdot4=15$. Equality is forced: $b=7$,
+$\operatorname{def}(L_0)=4$, and $f_x=0$ for every high row. With $b=7$ there are nine full columns, so there are eight
+ordinary ones, four on each low row, and a ninth full column through both low rows. Each low row has seven columns:
+its four ordinary full columns and its three joins. The ninth full column contains a low row and is not ordinary, so it
+is one of that row's joins and contains a high row. Then some $f_x\ge1$, a contradiction.
+
+This removes the last pattern, so $z(50,57)\le400$.
+
+\subsection{From fifty rows to fifty-seven}
+The cases $t>50$ of Theorem~A follow from the case $t=50$ by averaging over rows. Let $50\le t\le57$ and let $A$ be a rectangle-free $t\times57$ matrix with $E$ ones. Choosing $50$ of its rows
+uniformly at random gives a $50\times57$ rectangle-free matrix with $50E/t$ ones on average, so $50E/t\le400$ and
+$E\le8t$. Section~\ref{sec:plane} gives the matching example. This completes the proof of Theorem~A. \qed
+
+\section{Every order: proof of Theorem D}\label{sec:everyq}
+
+Let $q\ge3$, $N=q^2+q+1$, and let $A$ be a rectangle-free $(q^2+1)\times N$ matrix with $qN+2=(q^2+1)(q+1)+1$ ones.
+Rows have base degree $q+1$ and columns base degree $q$; the column degrees exceed $q$ by $2$ in total. Let $s$ be the
+total row deficit; then the total row surplus is $s+1$.
+
+\subsection*{Missed columns}
+Some column has degree $q+1+k$ with $k\ge0$. For such a column $L$, the columns meeting it are all different and number
+$\sum_{r\in L}(d_r-1)=q(q+1+k)+\sum_{r\in L}(d_r-q-1)$, out of $N-1=q^2+q$ other columns. So $L$ misses
+\begin{equation}\label{eq:missq}
+ \operatorname{def}(L)-\operatorname{sur}(L)-qk
+\end{equation}
+columns. A high row of surplus $j$ outside $L$ has at most $q+1+k$ columns meeting $L$, so it forces at least $j-k$
+missed columns.
+
+\subsection*{At least two high rows}
+Suppose there is only one high row $x$; its surplus is $s+1$. If $x\in L$, \eqref{eq:missq} is at most $s-(s+1)<0$. If
+$x\notin L$, then $L$ misses at most $s-qk$ columns but must miss at least $s+1-k$, and $s+1-k>s-qk$. Either way we have
+a contradiction, so there are at least two high rows. In particular $s\ge1$, since $s=0$ would give total surplus $1$
+and a single high row.
+
+\subsection*{At least two low rows}
+Suppose there is only one low row $x$, so its degree is $q+1-s$.
+
+If $s\ge q$, deleting row $x$ leaves a rectangle-free $q^2\times N$ matrix with at least $qN+2-1>qN$ ones. By
+Lemma~\ref{lem:pairs}, $J_N(qN)=NB(q)=(q^4-q)/2$ would be at most $B(q^2)=(q^4-q^2)/2$, which is false. So
+$s\le q-1$.
+
+No column has $q+2$ or more ones, since the rows of such a column would meet at least $q(q+2)-s\ge q^2+q+1>N-1$ other
+columns. So every column has at most $q+1$ ones; call a column with $q+1$ ones full, and let $b=\sum_c(q-D(c))_+$, so
+there are $b+2$ full columns. Every full column $L$ contains $x$. Otherwise $\operatorname{def}(L)=0$, and by
+\eqref{eq:missq} $L$ misses at most $-\operatorname{sur}(L)$ columns. If $L$ contains a high row this is negative; if it
+contains none, it is $0$, while a high row outside $L$ forces at least one missed column. Distinct full columns through
+$x$ are distinct columns of $x$, so $b+2\le q+1-s$.
+
+A row of degree at least $q+2$ meets, by Lemma~\ref{lem:reach}, at least $(q+2)(q-1)-\operatorname{def}$ other rows,
+where $\operatorname{def}$ is the column deficit on its columns, and there are $q^2$ other rows; so it needs at least
+$q-2$ units of column deficit. Therefore $q-2\le b\le q-1-s$, which gives $s\le1$, so $s=1$. The total surplus is
+$2$, and since there are at least two high rows, there are exactly two, each of degree $q+2$.
+
+A full column contains $x$. If it contained both high rows, \eqref{eq:missq} would give $1-2<0$; if it contained one,
+it would miss no column while the other high row, of degree $q+2>q+1$, forces a missed column. So no full column
+contains a high row. Now $b=q-2$, and each high row needs $q-2$ units, so each high row lies on every column of
+positive deficit. Two rows share at most one column, so all the deficit lies in one column, which has $2$ ones. Its
+contribution to $\sum_cB(D(c)-q)$ is $B(-(q-2))=(q-2)(q-1)/2$. On the other hand, from $B(D)=B(D-q)+q(D-q)+B(q)$ and
+Lemma~\ref{lem:pairs} for all rows,
+\[
+ \sum_cB(D(c)-q)\le B(q^2+1)-2q-NB(q)=\frac{q(q-3)}{2},
+\]
+and $(q-2)(q-1)/2=q(q-3)/2+1$. This contradiction shows that there are at least two low rows, and proves Theorem~D.
+\qed
+
+\section{Summary and open questions}\label{sec:open}
+
+At fifty rows the extremal values are attained in two ways. Near the plane-like end, $n=51,52,53,57$, the plane of
+order seven with points and lines removed is best possible, which settles Question~\ref{q:dhs} at $q=7$. In the square
+one extremal matrix comes from the Hoffman--Singleton graph, and every extremal matrix carries two Steiner triple
+systems on fifteen symbols. The upper bounds come from two counts, applied by a computer enumeration to rows and
+columns of largest degree, and at $n=57$ from one further geometric argument.
+
+Question~\ref{q:dhs} now has a positive answer for $q=2,3,4$ and $7$. For $q=5$ the plane of order $5$ gives
+$z(26,31)\ge156$, the bounds of Chen, Horsley and Mammoliti and of Davies, Gill and Horsley~\cite{CHM1,DGH} give $z(26,31)\le157$, and the counting tests of
+Sections~\ref{sec:tools}--\ref{sec:rect} do not exclude $157$ at that size. There is no plane of order $6$, and for $q=8,9$ the
+enumeration of Section~\ref{sec:57} grows quickly. Theorem~D removes the patterns with a single high or a single low row
+at every order; at $q=7$ the only pattern beyond those was $(+1,+1,+1,-1,-1)$, and an argument for general $q$ would
+have to handle patterns with several rows of each kind.
+
+For the square, Theorem~C fixes the degrees and two Steiner triple systems but not the matrix. It would be interesting
+to know whether every extremal $50\times50$ matrix comes from the Hoffman--Singleton graph as in
+Section~\ref{sec:hs}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work.
+For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI, GPT-6.2) produced the results, the proofs and the programs. Claude Opus~5.5 (Anthropic) checked
+the proofs, checked the enumerations against an independent implementation and against the exact values in Tan's
+tables~\cite{Tan}, and wrote the paper. The author directed the work and is responsible for its content.
+
+Question~3.13 of~\cite{DHS}, whose order-seven case is answered here, and the values $z(50,54)$, $z(50,55)$, $z(50,56)$
+(\cite[Corollary~3.19]{DHS}) are due to Damásdi, Héger and Szőnyi; the coordinates of Section~\ref{sec:hs} are
+Hafner's~\cite{Hafner}.
+
+\section*{Data availability}
+The programs \texttt{check\_fifty.py}, \texttt{check\_strip.py} and \texttt{check\_witness.py}, with their outputs, are in
+the repository
+\begin{center}\url{https://github.com/yspennstate/rectangle-free-matrices-with-fifty-rows}.\end{center}
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and, in parentheses, the place where it is defined.
+
+\smallskip
+\begin{longtable}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+\endhead
+$z(m,n)$ & largest number of ones in a rectangle-free $m\times n$ matrix (Section~\ref{sec:intro})\\
+$q$ & order of a projective plane (Section~\ref{sec:intro})\\
+$A$ & a rectangle-free matrix of zeros and ones (Theorem~D, Section~\ref{sec:tools})\\
+$m$, $n$ & numbers of rows and columns (Section~\ref{sec:intro}, Section~\ref{sec:tools})\\
+$E$ & number of ones of $A$ (Section~\ref{sec:tools})\\
+$d$, $d_r$ & degree of a row, of the row $r$ (Section~\ref{sec:tools})\\
+$D$, $D(c)$ & degree of a column, of the column $c$ (Section~\ref{sec:tools})\\
+$B(x)$ & $x(x-1)/2$, also for negative integers (Section~\ref{sec:tools})\\
+$J_N(s)$ & least value of $\sum B(x_j)$ over $N$ nonnegative integers with sum $s$ (Lemma~\ref{lem:J})\\
+$u$, $r$ & quotient and remainder of $s$ divided by $N$ in $J_N(s)$ (Section~\ref{sec:tools})\\
+$T$, $t$, $s$ & a set of rows, its size and its number of ones (Lemmas~\ref{lem:pairs} and~\ref{lem:cut})\\
+$u_c$ & number of rows of $T$ with a one in column $c$ (Lemma~\ref{lem:pairs})\\
+$C$ & a set of columns, usually the columns of one row (Section~\ref{sec:tools})\\
+$S$ & sum of the $t$ largest degrees on one side (proof of Lemma~\ref{lem:deficit})\\
+$k$ & base degree of a side (Section~\ref{sec:tools})\\
+high, low & a row or column of degree above, below the base degree (Definition~\ref{def:base}); in Theorem~C,
+ one with eight, seven ones (Section~\ref{sec:intro})\\
+surplus, deficit & amount by which a degree is above, below the base degree (Definition~\ref{def:base})\\
+$b$, $b_{\mathrm{col}}$ & deficit of a side; column deficit (Section~\ref{sec:tools}, Section~\ref{sec:square})\\
+$x_+$ & $\max\{x,0\}$ (Section~\ref{sec:tools})\\
+$p$, $M$, $a$ & size of a side, excess $E-kp$, and the parameter of the deficit lemma (Lemma~\ref{lem:deficit})\\
+$\lambda$, $W_\lambda$, $\sigma_\lambda(s)$ & weight, multiset of increments and sum of its $s$ smallest elements
+ (Lemma~\ref{lem:cut})\\
+$\Pi$ & the projective plane over $\F_7$ (Section~\ref{sec:plane})\\
+$P_0$, $L_0$, $h$, $I$ & removed points, removed lines, their number, and incidences between them
+ (Section~\ref{sec:plane})\\
+$P(x,y)$, $Q(m,c)$ & vertices of the Hoffman--Singleton graph in Hafner's coordinates (Section~\ref{sec:hs})\\
+$H$ & the fifteen vertices that receive a diagonal one (Section~\ref{sec:hs})\\
+$v$, $w$ & two vertices of the Hoffman--Singleton graph, or two rows of its adjacency matrix (Section~\ref{sec:hs})\\
+$n_9$ & number of vertices of degree $9$ on one side at $50\times50$ (Section~\ref{sec:square})\\
+$\pi$ & total row surplus at $50\times57$ (Section~\ref{sec:57})\\
+full column & a column with $8$ ones at $50\times57$, with $q+1$ ones in Section~\ref{sec:everyq}
+ (Sections~\ref{sec:57}, \ref{sec:everyq})\\
+$\operatorname{miss}(L)$ & number of columns not meeting the full column $L$ (equation \eqref{eq:miss})\\
+$\operatorname{def}(L)$, $\operatorname{sur}(L)$ & total row deficit and row surplus on $L$ (equation \eqref{eq:miss})\\
+$L_0$ & the column through the three high rows in the last pattern (Section~\ref{sec:57})\\
+$f_x$, $\operatorname{def}_x$ & number of full columns through the high row $x$, column deficit on its columns
+ (Section~\ref{sec:57})\\
+$N$ & number of columns $q^2+q+1$ in Section~\ref{sec:everyq}; number of entries in Lemma~\ref{lem:J}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{CHM1} G.~Chen, D.~Horsley and A.~Mammoliti, Exact values for some unbalanced Zarankiewicz numbers, \emph{J. Graph
+Theory} \textbf{106} (2024), 81--109. \url{https://doi.org/10.1002/jgt.23068}
+
+\bibitem{CHM2} G.~Chen, D.~Horsley and A.~Mammoliti, Zarankiewicz numbers near the triple system threshold, \emph{J.
+Combin. Des.} \textbf{32} (2024), 556--576. \url{https://doi.org/10.1002/jcd.21948}
+
+\bibitem{CRWR} A.~Collins, A.~Riasanovsky, J.~Wallace and S.~Radziszowski, Zarankiewicz numbers and bipartite Ramsey
+numbers, preprint (2016), arXiv:1604.01257.
+
+\bibitem{DHS} G.~Damásdi, T.~Héger and T.~Szőnyi, The Zarankiewicz problem, cages, and geometries, \emph{Ann. Univ.
+Sci. Budapest. Eötvös Sect. Math.} \textbf{56} (2013), 3--37. \url{https://real.mtak.hu/13977/1/DHSzFIN.pdf}
+
+\bibitem{DGH} S.~Davies, P.~Gill and D.~Horsley, Improved upper bounds on Zarankiewicz numbers, \emph{Discrete Math.}
+\textbf{349} (2026), 114924. \url{https://doi.org/10.1016/j.disc.2025.114924}
+
+\bibitem{DDR} J.~Dybizbański, T.~Dzido and S.~Radziszowski, On some Zarankiewicz numbers and bipartite Ramsey numbers
+for quadrilateral, \emph{Ars Combin.} \textbf{119} (2015), 275--287. arXiv:1303.5475.
+
+\bibitem{Guy} R.~K.~Guy, A many-facetted problem of Zarankiewicz, in: \emph{The Many Facets of Graph Theory}, Lecture
+Notes in Math.~110, Springer, 1969, 129--148. \url{https://doi.org/10.1007/BFb0060112}
+
+\bibitem{Hafner} P.~R.~Hafner, On the graphs of Hoffman--Singleton and Higman--Sims, \emph{Electron. J. Combin.}
+\textbf{11} (2004), R77. \url{https://doi.org/10.37236/1830}
+
+\bibitem{HS} A.~J.~Hoffman and R.~R.~Singleton, On Moore graphs with diameters $2$ and $3$, \emph{IBM J. Res. Develop.}
+\textbf{4} (1960), 497--504. \url{https://doi.org/10.1147/rd.45.0497}
+
+\bibitem{KST} T.~Kővári, V.~T.~Sós and P.~Turán, On a problem of K. Zarankiewicz, \emph{Colloq. Math.} \textbf{3}
+(1954), 50--57. \url{https://doi.org/10.4064/cm-3-1-50-57}
+
+\bibitem{Reiman} I.~Reiman, Über ein Problem von K. Zarankiewicz, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{9}
+(1958), 269--273. \url{https://doi.org/10.1007/BF02020254}
+
+\bibitem{Roman} S.~Roman, A problem of Zarankiewicz, \emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 187--198.
+\url{https://doi.org/10.1016/0097-3165(75)90007-2}
+
+\bibitem{Tan} J.~Tan, An attack on Zarankiewicz's problem through SAT solving, preprint (2022), arXiv:2203.02283.
+
+\bibitem{Zar} K.~Zarankiewicz, Problème P~101, \emph{Colloq. Math.} \textbf{2} (1951), 301.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
