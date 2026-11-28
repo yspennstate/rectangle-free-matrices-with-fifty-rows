@@ -34,10 +34,10 @@ graph}
 \begin{abstract}
 We determine the largest number of ones in a $50\times n$ matrix of zeros and ones with no rectangle, that is, with no
 two rows sharing ones in two columns, for $n=50,\dots,53$ and $n=57$. At $n=57$ the answer is $400$, attained by the
-projective plane of order seven with seven points removed. This answers, for planes of order seven, a question of
-Damásdi, Héger and Szőnyi on planes with $q$ points removed. For the square the answer is $365$; every extremal matrix
+projective plane of order seven with seven points removed. So at $q=7$ the inequality holds that Damásdi, Héger and
+Szőnyi ask about, for large $q$, for planes of order $q$ with $q$ points removed. For the square the answer is $365$; every extremal matrix
 has fifteen rows and fifteen columns with eight ones, carries two Steiner triple systems on fifteen symbols, and one
-comes from the Hoffman--Singleton graph. At every order $q\ge3$ we show that a counterexample to the question would need
+comes from the Hoffman--Singleton graph. At every order $q\ge3$ we show that a matrix with more ones than the bound would need
 at least two rows with more than $q+1$ ones and at least two with fewer.
 \end{abstract}
 
@@ -78,16 +78,15 @@ and $q$ deleted points they observed that $z(q^2+1,q^2+q+1)\ge(q^2+1)(q+1)$, and
 Is it true that $z(q^2+1,q^2+q+1)\le(q^2+1)(q+1)$ if $q$ is large enough?
 \end{question}
 
-Roman's bound gives $z(q^2+1,q^2+q+1)\le(q^2+1)(q+1)+(q-1)/2$, as noted in \cite{DHS}. The answer is yes for $q=2,3,4$:
-Tan's table~\cite{Tan} gives $z(5,7)=15$, $z(10,13)=40$ and $z(17,21)=85$, and these equal $(q^2+1)(q+1)$. We are not
-aware of an answer for any $q\ge5$.
+Roman's bound gives $z(q^2+1,q^2+q+1)\le(q^2+1)(q+1)+(q-1)/2$, as noted in \cite{DHS}. The inequality holds for $q=2,3,4$:
+Tan's table~\cite{Tan} gives $z(5,7)=15$, $z(10,13)=40$ and $z(17,21)=85$, and these equal $(q^2+1)(q+1)$.
 
 \subsection*{Results}
 We work at $q=7$, where the matrices have fifty rows.
 
 \begin{theoremA}
-The Zarankiewicz number $z(50,57)$ equals $400$. Consequently $z(t,57)=8t$ for every $t$ with $50\le t\le 57$, and the answer to
-Question~\ref{q:dhs} is yes for $q=7$.
+The Zarankiewicz number $z(50,57)$ equals $400$. Consequently $z(t,57)=8t$ for every $t$ with $50\le t\le 57$, and the inequality of
+Question~\ref{q:dhs} holds for $q=7$.
 \end{theoremA}
 
 In words: deleting seven points of the plane of order seven is the best one can do, and it stays the best when up to
@@ -143,7 +142,7 @@ thirty-five triples are a Steiner triple system on the fifteen symbols; the thre
 second Steiner triple system.
 \end{theoremC}
 
-The last result holds at every order and says what a counterexample to Question~\ref{q:dhs} would have to look like.
+The last result holds at every order and says what a matrix beating the bound of Question~\ref{q:dhs} at a given order would have to look like.
 
 \begin{theoremD}
 Let $q\ge3$ and let $A$ be a rectangle-free $(q^2+1)\times(q^2+q+1)$ matrix with $(q^2+1)(q+1)+1$ ones. Then at least
@@ -505,8 +504,8 @@ There are two high rows of degree $9$ and one low row $y$ of degree $7$. A full 
 $\operatorname{miss}\le1-2<0$. A full column containing one has $\operatorname{miss}\le0$, while the other high row,
 outside it, forces $\operatorname{miss}\ge1$. A full column containing neither must miss at least one column, so it
 contains $y$. Hence every full column contains $y$ and no high row, and $b+2\le d_y=7$. Each high row needs at least
-$5$ units of column deficit, so $b=5$ and each high row lies on every column of positive deficit, counted with its
-deficit. Two rows share at most one column, so all the deficit lies in a single column, which then has $2$ ones and
+$5$ units of column deficit, so $b=5$ and the columns of each high row carry all of the column deficit: every column of
+positive deficit contains both high rows. Two rows share at most one column, so all the deficit lies in a single column, which then has $2$ ones and
 contributes $B(-5)=15>14$ to $\sum B(D-7)$, a contradiction.
 
 \subsection{Three high rows and two low rows}
@@ -520,23 +519,23 @@ Let $L$ be an ordinary full column. Then $\operatorname{miss}(L)=1-\operatorname
 then $\operatorname{miss}(L)\le0$, while a high row outside $L$ (there is one unless all three are in $L$, which gives
 $\operatorname{miss}(L)<0$) forces $\operatorname{miss}(L)\ge1$. So $L$ contains no high row and misses exactly one
 column $L'$. Each high row has degree $9$ and lies outside $L$, so one of its columns misses $L$; that column is $L'$.
-Thus $L'$ contains all three high rows. Since two rows share at most one column, $L'$ is the unique column $L_0$ through
-the three high rows. So every ordinary full column is disjoint from $L_0$.
+Thus $L'$ contains all three high rows. Since two rows share at most one column, $L'$ is the unique column $L^*$ through
+the three high rows. So every ordinary full column is disjoint from $L^*$.
 
-Let $y$ be a low row on an ordinary full column $L$. Each high row $x$ has nine columns: $L_0$, which misses $L$, and
+Let $y$ be a low row on an ordinary full column $L$. Each high row $x$ has nine columns: $L^*$, which misses $L$, and
 eight more, which meet $L$ in its eight different rows. So $x$ and $y$ share a column, the \emph{join} of $x$ and $y$.
-The three joins of $y$ with the three high rows are different: a column containing $y$ and two high rows would be $L_0$,
+The three joins of $y$ with the three high rows are different: a column containing $y$ and two high rows would be $L^*$,
 which does not contain $y$. Joins contain a high row, so they are not ordinary full columns. As $y$ has degree $7$, it
 lies on at most $7-3=4$ ordinary full columns. With two low rows and at most one further full column through both,
 $b+2\le4+4+1$, so $b\le7$.
 
 Now count deficit at the high rows. By Lemma~\ref{lem:reach}, a high row $x$ on $f_x$ full columns satisfies
 $54+f_x-\operatorname{def}_x\le49$, where $\operatorname{def}_x$ is the column deficit on its columns. So the three high
-rows need at least $15+\sum_xf_x$ units in total. A column other than $L_0$ contains at most one high row, so each of
-its units serves at most one high row. The column $L_0$ has at least three ones, so its deficit is at most $4$, and each
+rows need at least $15+\sum_xf_x$ units in total. A column other than $L^*$ contains at most one high row, so each of
+its units serves at most one high row. The column $L^*$ has at least three ones, so its deficit is at most $4$, and each
 of its units serves all three high rows. The units delivered are therefore at most
-$(b-\operatorname{def}(L_0))+3\operatorname{def}(L_0)\le7+2\cdot4=15$. Equality is forced: $b=7$,
-$\operatorname{def}(L_0)=4$, and $f_x=0$ for every high row. With $b=7$ there are nine full columns, so there are eight
+$(b-\operatorname{def}(L^*))+3\operatorname{def}(L^*)\le7+2\cdot4=15$. Equality is forced: $b=7$,
+$\operatorname{def}(L^*)=4$, and $f_x=0$ for every high row. With $b=7$ there are nine full columns, so there are eight
 ordinary ones, four on each low row, and a ninth full column through both low rows. Each low row has seven columns:
 its four ordinary full columns and its three joins. The ninth full column contains a low row and is not ordinary, so it
 is one of that row's joins and contains a high row. Then some $f_x\ge1$, a contradiction.
@@ -603,12 +602,12 @@ and $(q-2)(q-1)/2=q(q-3)/2+1$. This contradiction shows that there are at least 
 \section{Summary and open questions}\label{sec:open}
 
 At fifty rows the extremal values are attained in two ways. Near the plane-like end, $n=51,52,53,57$, the plane of
-order seven with points and lines removed is best possible, which settles Question~\ref{q:dhs} at $q=7$. In the square
+order seven with points and lines removed is best possible, so the inequality of Question~\ref{q:dhs} holds at $q=7$. In the square
 one extremal matrix comes from the Hoffman--Singleton graph, and every extremal matrix carries two Steiner triple
 systems on fifteen symbols. The upper bounds come from two counts, applied by a computer enumeration to rows and
 columns of largest degree, and at $n=57$ from one further geometric argument.
 
-Question~\ref{q:dhs} now has a positive answer for $q=2,3,4$ and $7$. For $q=5$ the plane of order $5$ gives
+The inequality of Question~\ref{q:dhs} is now known for $q=2,3,4$ and $7$. For $q=5$ the plane of order $5$ gives
 $z(26,31)\ge156$, the bounds of Chen, Horsley and Mammoliti and of Davies, Gill and Horsley~\cite{CHM1,DGH} give $z(26,31)\le157$, and the counting tests of
 Sections~\ref{sec:tools}--\ref{sec:rect} do not exclude $157$ at that size. There is no plane of order $6$, and for $q=8,9$ the
 enumeration of Section~\ref{sec:57} grows quickly. Theorem~D removes the patterns with a single high or a single low row
@@ -642,7 +641,7 @@ Codex agents (OpenAI, GPT-6.2) produced the results, the proofs and the programs
 the proofs, checked the enumerations against an independent implementation and against the exact values in Tan's
 tables~\cite{Tan}, and wrote the paper. The author directed the work and is responsible for its content.
 
-Question~3.13 of~\cite{DHS}, whose order-seven case is answered here, and the values $z(50,54)$, $z(50,55)$, $z(50,56)$
+Question~3.13 of~\cite{DHS}, whose inequality is proved here at order seven, and the values $z(50,54)$, $z(50,55)$, $z(50,56)$
 (\cite[Corollary~3.19]{DHS}) are due to Damásdi, Héger and Szőnyi; the coordinates of Section~\ref{sec:hs} are
 Hafner's~\cite{Hafner}.
 
@@ -696,7 +695,7 @@ full column & a column with $8$ ones at $50\times57$, with $q+1$ ones in Section
  (Sections~\ref{sec:57}, \ref{sec:everyq})\\
 $\operatorname{miss}(L)$ & number of columns not meeting the full column $L$ (equation \eqref{eq:miss})\\
 $\operatorname{def}(L)$, $\operatorname{sur}(L)$ & total row deficit and row surplus on $L$ (equation \eqref{eq:miss})\\
-$L_0$ & the column through the three high rows in the last pattern (Section~\ref{sec:57})\\
+$L^*$ & the column through the three high rows in the last pattern (Section~\ref{sec:57})\\
 $f_x$, $\operatorname{def}_x$ & number of full columns through the high row $x$, column deficit on its columns
  (Section~\ref{sec:57})\\
 $N$ & number of columns $q^2+q+1$ in Section~\ref{sec:everyq}; number of entries in Lemma~\ref{lem:J}\\

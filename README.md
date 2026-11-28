@@ -4,11 +4,11 @@ Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jer
 
 We determine the largest number of ones in a 50 x n matrix of zeros and ones with no rectangle, that is, with no two
 rows sharing ones in two columns, for n = 50, ..., 53 and n = 57. At n = 57 the answer is 400, attained by the
-projective plane of order seven with seven points removed. This answers, for planes of order seven, a question of
-Damásdi, Héger and Szőnyi on planes with q points removed. For the square the answer is 365; every extremal matrix has
-fifteen rows and fifteen columns with eight ones, carries two Steiner triple systems on fifteen symbols, and one comes
-from the Hoffman-Singleton graph. At every order q >= 3 we show that a counterexample to the question would need at
-least two rows with more than q + 1 ones and at least two with fewer.
+projective plane of order seven with seven points removed. So at q = 7 the inequality holds that Damásdi, Héger and
+Szőnyi ask about, for large q, for planes of order q with q points removed. For the square the answer is 365; every
+extremal matrix has fifteen rows and fifteen columns with eight ones, carries two Steiner triple systems on fifteen
+symbols, and one comes from the Hoffman-Singleton graph. At every order q >= 3 we show that a matrix with more ones
+than the bound would need at least two rows with more than q + 1 ones and at least two with fewer.
 
 The values are z(50, 50) = 365, z(50, 51) = 370, z(50, 52) = 375, z(50, 53) = 381 and z(50, 57) = 400.
 
