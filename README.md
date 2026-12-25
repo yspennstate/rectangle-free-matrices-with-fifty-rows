@@ -1,5 +1,7 @@
 # Rectangle-free matrices with fifty rows
 
+Zenodo: [doi:10.5281/zenodo.24645932](https://doi.org/10.5281/zenodo.24645932) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 We determine the largest number of ones in a 50 x n matrix of zeros and ones with no rectangle, that is, with no two
