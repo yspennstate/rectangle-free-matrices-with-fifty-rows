@@ -1,5 +1,7 @@
 # Rectangle-free matrices with fifty rows
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24645932](https://doi.org/10.5281/zenodo.24645932) (all versions).
 
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
